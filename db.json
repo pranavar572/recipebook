@@ -5,7 +5,14 @@
       "cuisine": "italian",
       "image": "https://cdn.dummyjson.com/recipe-images/1.webp",
       "isAdded": true,
-      "id": "9uOd5dYfMHQ"
+      "id": "EfLGNUS6_cM"
+    },
+    {
+      "name": "Vegetarian Stir-Fry",
+      "cuisine": "asian",
+      "image": "https://cdn.dummyjson.com/recipe-images/2.webp",
+      "isAdded": true,
+      "id": "fzPNrXEY3GM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

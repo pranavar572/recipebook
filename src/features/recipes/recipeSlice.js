@@ -1,6 +1,8 @@
 
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
+const API_URL = 'https://recipebook-f4bj.onrender.com/recipes';
+
 // Fetch recipes from both APIs
 export const fetchRecipes = createAsyncThunk(
   'recipes/fetchRecipes',
@@ -13,7 +15,7 @@ export const fetchRecipes = createAsyncThunk(
 
     const data = await response.json();
 
-    const addedResponse = await fetch('http://localhost:3001/recipes');
+    const addedResponse = await fetch(API_URL);
 
     if (!addedResponse.ok) {
       throw new Error('Failed to fetch added recipes');
@@ -25,11 +27,11 @@ export const fetchRecipes = createAsyncThunk(
   }
 );
 
-// Add recipe to backend
+// Add recipe
 export const addRecipe = createAsyncThunk(
   'recipes/addRecipe',
   async (recipe) => {
-    const response = await fetch('http://localhost:3001/recipes', {
+    const response = await fetch(API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -48,15 +50,14 @@ export const addRecipe = createAsyncThunk(
   }
 );
 
-// Delete recipe from backend
+// Delete recipe
 export const deleteRecipe = createAsyncThunk(
   'recipes/deleteRecipe',
   async (recipe) => {
     if (recipe.isAdded) {
-      const response = await fetch(
-        `http://localhost:3001/recipes/${recipe.id}`,
-        { method: 'DELETE' }
-      );
+      const response = await fetch(`${API_URL}/${recipe.id}`, {
+        method: 'DELETE'
+      });
 
       if (!response.ok) {
         throw new Error('Failed to delete recipe');
@@ -67,21 +68,18 @@ export const deleteRecipe = createAsyncThunk(
   }
 );
 
-// Update recipe in backend
+// Update recipe
 export const updateRecipe = createAsyncThunk(
   'recipes/updateRecipe',
   async (recipe) => {
     if (recipe.isAdded) {
-      const response = await fetch(
-        `https://recipebook-f4bj.onrender.com/recipes/${recipe.id}`,
-        {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(recipe)
-        }
-      );
+      const response = await fetch(`${API_URL}/${recipe.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(recipe)
+      });
 
       if (!response.ok) {
         throw new Error('Failed to update recipe');
@@ -112,10 +110,12 @@ const recipeSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
+
       .addCase(fetchRecipes.fulfilled, (state, action) => {
         state.loading = false;
         state.recipes = action.payload;
       })
+
       .addCase(fetchRecipes.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
