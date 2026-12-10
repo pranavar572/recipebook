@@ -73,7 +73,7 @@ export const updateRecipe = createAsyncThunk(
   async (recipe) => {
     if (recipe.isAdded) {
       const response = await fetch(
-        `http://localhost:3001/recipes/${recipe.id}`,
+        `https://recipebook-f4bj.onrender.com/recipes/${recipe.id}`,
         {
           method: 'PUT',
           headers: {
