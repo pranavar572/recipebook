@@ -1,0 +1,74 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f8f3;
+  color: #26352b;
+}
+
+/* Navbar */
+.navbar {
+  background-color: white;
+}
+
+/* Welcome heading */
+h1 {
+  color: #245b3e;
+}
+
+/* Recipe cards */
+.card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+.card-img-top {
+  transition: 0.3s;
+}
+
+.card-img-top:hover {
+  transform: scale(1.04);
+}
+
+/* Buttons */
+.btn-success {
+  background-color: #28784c;
+  border-color: #28784c;
+}
+
+.btn-success:hover {
+  background-color: #1e5e3a;
+  border-color: #1e5e3a;
+}
+
+/* Search bar */
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.form-control:focus {
+  border-color: #28784c;
+  box-shadow: 0 0 5px rgba(40, 120, 76, 0.3);
+}
+
+/* Recipe form */
+label {
+  font-weight: 600;
+}
+
+/* Page spacing */
+.container {
+  max-width: 1200px;
+}
